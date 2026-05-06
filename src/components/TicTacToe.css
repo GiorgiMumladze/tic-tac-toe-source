@@ -1,0 +1,509 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+}
+
+.tic-tac-toe-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: clamp(10px, 3vw, 30px);
+  background-color: #f0f0f0;
+}
+
+.tic-tac-toe-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 700px;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  padding: clamp(20px, 4vw, 40px);
+  border-radius: 12px;
+  row-gap: clamp(20px, 4vw, 40px);
+}
+
+
+.tic-tac-toe-header {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: bold;
+}
+
+.tic-tac-toe-game-mode-header {
+  font-size: clamp(16px, 3vw, 24px);
+  color: grey;
+}
+
+.tic-tac-toe-mode-boxes-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: clamp(16px, 3vw, 40px);
+}
+
+.tic-tac-toe-mode-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  padding: clamp(10px, 2vw, 20px) clamp(20px, 4vw, 40px);
+  border-radius: 10px;
+  border-style: none;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+  cursor: pointer;
+}
+
+.tic-tac-toe-mode-box:hover {
+  transform: translateY(-3px);
+  transition: 0.2s ease;
+  box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.tic-tac-toe-mode-description {
+  display: flex;
+  flex-direction: column;
+}
+
+.tic-tac-toe-image {
+  width: clamp(50px, 16vw, 120px);
+  height: auto;
+}
+
+.tic-tac-toe-mode-name {
+  font-size: clamp(16px, 3vw, 24px);
+  font-weight: bold;
+}
+
+.tic-tac-toe-mode-name-desctiption {
+  font-size: clamp(12px, 2.5vw, 20px);
+  color: grey;
+}
+
+.tic-tac-toe-start-mode-button-blue {
+  border-radius: 5px;
+  border-style: none;
+  color: #007bff;
+  font-size: clamp(40px, 8vw, 70px);
+}
+
+.tic-tac-toe-start-mode-button-red {
+  border-radius: 5px;
+  border-style: none;
+  color: #ff0000;
+  font-size: clamp(40px, 8vw, 70px);
+}
+
+.tic-tac-toe-how-to-play-button {
+  display: flex;
+  flex-direction: row;
+  column-gap: 4px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border-style: solid;
+  border-color: rgb(212, 212, 212);
+  border-width: 2px;
+  color: grey;
+  cursor: pointer;
+  font-size: clamp(14px, 2.5vw, 18px);
+  padding: clamp(8px, 2vw, 10px) clamp(12px, 3vw, 20px);
+}
+
+.tic-tac-toe-how-to-play-button:hover {
+  background-color: rgb(240, 240, 240);
+  transition: 0.2s ease;
+}
+
+.tic-tac-toe-rules-book-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 750px;
+  width: 100%;
+  padding: clamp(12px, 3vw, 20px);
+  z-index: 1001;
+}
+
+.tic-tac-toe-rules-book-image {
+  width: 100%;
+  max-width: 750px;
+  height: auto;
+}
+
+.tic-tac-toe-rules-book-play-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border-style: solid;
+  border-color: #c40303;
+  color: #c40303;
+  background-color: #ffd3d3;
+  border-width: 1px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: clamp(14px, 2.5vw, 18px);
+  padding: clamp(8px, 2vw, 10px) clamp(12px, 3vw, 20px);
+}
+
+.tic-tac-toe-rules-book-play-button:hover {
+  background-color: #fab1b1;
+}
+
+.tic-tac-toe-lets-play-button-arrow {
+  border-style: none;
+  color: #c40303;
+}
+
+.tic-tac-toe-rules-book-container-shadow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.116);
+  z-index: 1000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+
+.tic-tac-toe-game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 20px);
+  padding: clamp(12px, 2vw, 24px);
+  max-width: 700px;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: white;
+}
+
+.tic-tac-toe-header-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: clamp(4px, 2vw, 10px);
+}
+
+.tic-tac-toe-game-header {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: bold;
+}
+
+.tic-tac-toe-game-mode-header {
+  font-size: clamp(16px, 3vw, 24px);
+  color: grey;
+}
+
+.tic-tac-toe-game-board {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2vw, 20px);
+}
+
+.tic-tac-toe-game-row {
+  display: flex;
+  flex-direction: row;
+  gap: clamp(10px, 2vw, 20px);
+}
+
+.tic-tac-toe-game-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border-style: solid;
+  border-color: rgb(212, 212, 212);
+  border-width: 2px;
+  cursor: pointer;
+  font-size: clamp(30px, 6vw, 60px);
+  width: clamp(60px, 8vw, 80px);
+  height: clamp(60px, 8vw, 80px);
+}
+
+.tic-tac-toe-back-button {
+  display: flex;
+  flex-direction: row;
+  column-gap: 4px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border-style: solid;
+  border-color: #c40303;
+  color: #c40303;
+  background-color: #ffd3d3;
+  border-width: 1px;
+  cursor: pointer;
+  font-size: clamp(14px, 2.5vw, 18px);
+  padding: clamp(8px, 2vw, 10px) clamp(12px, 3vw, 20px);
+}
+
+.tic-tac-toe-back-button:hover {
+  background-color: #fab1b1;
+  transition: 0.2s ease;
+}
+
+.tic-tac-toe-O {
+  color: #007bff;
+}
+
+.tic-tac-toe-X {
+  color: #ff0000;
+}
+
+.tic-tac-toe-scoring-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: clamp(5px, 1vw, 10px);
+}
+
+.tic-tac-toe-you-start-with-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-style: solid;
+  border-width: 2px;
+  border-color: rgb(212, 212, 212);
+  border-radius: 10px;
+  row-gap: 6px;
+}
+
+.tic-tac-toe-you-start-with-header {
+  font-size: clamp(14px, 2.5vw, 18px);
+  color: grey;
+}
+
+.tic-tac-toe-icon-box-O {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(5px, 1vw, 10px) clamp(20px, 2vw, 40px);
+  border-radius: 20px;
+  border: 2px solid lightblue;
+  cursor: pointer;
+}
+
+.tic-tac-toe-icon-box-O:hover {
+  background-color: lightblue;
+  transition: 0.2s ease;
+}
+
+.tic-tac-toe-icon-box-X {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(5px, 1vw, 10px) clamp(20px, 2vw, 40px);
+  border-radius: 20px;
+  border: 2px solid #ffaeae;
+  cursor: pointer;
+}
+
+.tic-tac-toe-icon-box-X:hover {
+  background-color: #ffaeae;
+  transition: 0.2s ease;
+}
+
+.tic-tac-toe-scoring-O {
+  font-size: clamp(18px, 3vw, 24px);
+  color: #007bff;
+}
+
+.tic-tac-toe-scoring-X {
+  color: #ff0000;
+  font-size: clamp(18px, 3vw, 24px);
+}
+
+
+
+.tic-tac-toe-score {
+  color: grey;
+  display: flex;
+  flex-direction: column;
+  row-gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-style: solid;
+  border-width: 2px;
+  border-color: rgb(212, 212, 212);
+  border-radius: 10px;
+}
+
+.tic-tac-toe-score-header {
+  font-weight: bold;
+  font-size: clamp(12px, 1vw, 16px);
+  color: rgb(99, 99, 99);
+}
+
+.tic-tac-toe-score-number {
+  font-size: clamp(16px, 4vw, 24px);
+  color: rgb(99, 99, 99);
+}
+
+.selected-O {
+  background-color: lightblue;
+}
+
+.selected-X {
+  background-color: #ffaeae;
+}
+
+
+
+
+.tic-tac-toe-difficulty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: 10px;
+  border-style: solid;
+  border-width: 2px;
+  border-color: rgb(212, 212, 212);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.tic-tac-toe-difficulty-header {
+  font-size: clamp(10px, 2vw, 20px);
+  color: grey;
+}
+
+.tic-tac-toe-difficulty-selection-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  column-gap: 10px;
+}
+
+.tic-tac-toe-difficulty-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: clamp(8px, 2vw, 10px) clamp(15px, 3vw, 30px);
+  border-radius: 20px;
+  border-style: solid;
+  border-color: rgb(212, 212, 212);
+  border-width: 2px;
+  cursor: pointer;
+  color: rgb(87, 86, 86);
+}
+
+.selected-difficulty {
+  position: relative;
+  background-color: lightblue;
+  border-color: lightblue;
+  color: #037EF7;
+}
+
+.tic-tac-toe-difficulty-star-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: clamp(10px, 2vw, 20px);
+  height: clamp(10px, 2vw, 20px);
+  border-radius: 50%;
+  background-color: #037EF7;
+}
+
+.tic-tac-toe-difficulty-star {
+  font-size: clamp(8px, 2vw, 12px);
+  color: white;
+}
+
+.tic-tac-toe-difficulty-description {
+  font-size: clamp(8px, 2vw, 16px);
+  color: grey;
+}
+
+
+.tic-tac-toe-game-buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  column-gap: clamp(10px, 2vw, 20px);
+  width: 100%;
+}
+
+.tic-tac-toe-start-game-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border-style: solid;
+  border-color: rgb(59, 206, 59);
+  color: rgb(10, 151, 10);
+  background-color: #d4f7d4;
+  border-width: 1px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: clamp(14px, 2.5vw, 18px);
+  padding: clamp(8px, 2vw, 10px) clamp(12px, 3vw, 20px);
+  max-width: 80px;
+  width: 100%;
+}
+
+.tic-tac-toe-start-game-button:hover {
+  background-color: #a1e5a1;
+}
+
+.tic-tac-toe-restart-game-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border-style: solid;
+  border-color: rgb(117, 117, 255);
+  color: rgb(63, 63, 255);
+  background-color: #d4d4ff;
+  border-width: 1px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: clamp(14px, 2.5vw, 18px);
+  padding: clamp(8px, 2vw, 10px) clamp(12px, 3vw, 20px);
+  max-width: 80px;
+  width: 100%;
+}
+
+.tic-tac-toe-restart-game-button:hover {
+  background-color: #a1a1ff;
+}
